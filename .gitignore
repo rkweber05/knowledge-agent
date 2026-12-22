@@ -1,0 +1,30 @@
+# Segredos: chaves de API e senhas ficam no .env, que nunca entra no git.
+# O .env.example entra, porque só lista os nomes das variáveis, sem valores.
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual: é recriado a partir do arquivo de dependências.
+.venv/
+venv/
+
+# Arquivos que o Python gera ao rodar.
+__pycache__/
+*.py[cod]
+
+# Artefatos de empacotamento.
+build/
+dist/
+*.egg-info/
+
+# Caches de ferramentas (testes, lint, tipos).
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Sistema operacional e editores.
+.DS_Store
+.idea/
+.vscode/

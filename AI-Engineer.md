@@ -1,0 +1,110 @@
+# AI Engineer: projeto de portfólio
+
+Documento de contexto do projeto. Ele resume o que foi decidido até aqui e o que vem a seguir.
+A versão completa, com tarefas e status, está no Notion:
+https://app.notion.com/p/43e473ac65ac80688d86f5a8bf609420
+
+## Objetivo
+
+Aplicar na prática LLM, RAG, MCP, harness, skills, rules e memória, construindo um produto
+real para portfólio, e chegar pronto para entrevistas de AI Engineer de nível pleno.
+
+Restrição: tudo gratuito (modelos locais e tiers gratuitos de API).
+
+## O produto
+
+Um assistente de conhecimento e operações para empresas. Ele responde perguntas sobre
+documentação interna com citações e executa ações por meio de ferramentas.
+
+É um único produto que evolui em cinco desafios, e não cinco projetos separados.
+
+A base de conhecimento será a documentação de um projeto open source, fazendo o papel de
+"empresa". O projeto será escolhido na tarefa 2.
+
+## Stack
+
+| Camada      | Escolha                              | Motivo                                   |
+|-------------|--------------------------------------|------------------------------------------|
+| Linguagem   | Python                               | Pedido na maioria das vagas de AI Engineer |
+| API         | FastAPI assíncrono + Pydantic        | Padrão nas vagas, com streaming nativo   |
+| Dados       | Postgres + pgvector + busca textual  | Um banco só para a busca híbrida         |
+| Agente      | Loop próprio, depois LangGraph       | Entender o que o framework esconde       |
+| Ferramentas | Servidor MCP em Python               | Ações em sistemas externos               |
+| Modelos     | Interface única com fallback         | Ollama local e APIs gratuitas            |
+| Qualidade   | pytest + dataset próprio + tracing   | Evals rodando a cada mudança             |
+| Interface   | Chat simples; React depois           | Cobre TypeScript se necessário           |
+
+## Arquitetura
+
+1. Cliente envia a pergunta para a API.
+2. API FastAPI cuida de autenticação e streaming e chama o orquestrador.
+3. Orquestrador do agente controla o loop, o contexto e a memória. Ele usa três módulos:
+   - Retrieval: busca híbrida com rerank sobre o Postgres com pgvector. O banco é
+     alimentado pelo pipeline de ingestão (parse, chunk, embed).
+   - Ferramentas (MCP): ações em sistemas externos.
+   - Gateway de LLM: escolhe o modelo e troca de provedor quando um falha.
+4. Evals e tracing medem todas as camadas.
+
+## Os cinco desafios
+
+1. RAG com retrieval mensurável (em andamento)
+2. Evals e observabilidade
+3. Agente com harness próprio e MCP
+4. Engenharia de contexto e memória
+5. Produção: confiabilidade, custo e segurança
+
+## Desafio 1: RAG com retrieval mensurável
+
+Objetivo: um serviço que responde perguntas sobre uma base de documentos, cita as fontes e
+prova com números que a busca híbrida supera a busca vetorial simples.
+
+Pronto quando:
+
+- A API responde com citações e recusa o que não está nas fontes.
+- Existe um conjunto de 30 a 50 perguntas de teste com a fonte esperada.
+- O README mostra a tabela de métricas antes e depois.
+
+Tarefas, nesta ordem:
+
+1. Ambiente e esqueleto do projeto
+2. Corpus e schema do banco
+3. Pipeline de ingestão
+4. Busca vetorial simples (baseline)
+5. Geração com citações
+6. Dataset de avaliação e métricas (recall@k e MRR)
+7. Busca híbrida (textual + vetorial com Reciprocal Rank Fusion)
+8. Reranking com modelo local
+9. API com streaming
+10. README com arquitetura e métricas
+
+A tarefa 6 vem antes das melhorias de propósito: sem o baseline medido, as tarefas 7 e 8
+não geram os números de antes e depois.
+
+## Métricas acompanhadas desde o primeiro dia
+
+- Latência p95 por requisição
+- Tempo até o primeiro token
+- Recall@k do retrieval
+- Tokens por resposta
+
+## Decisões já tomadas
+
+| Data       | Decisão                                  | Descartado                  | Motivo                                              |
+|------------|------------------------------------------|-----------------------------|-----------------------------------------------------|
+| 2026-12-22 | Python como linguagem principal          | TypeScript                  | Pedido na maioria das vagas; ecossistema mais completo |
+| 2026-12-22 | Postgres com pgvector                    | Banco vetorial dedicado     | Um banco só para busca vetorial e textual           |
+| 2026-12-22 | Loop de agente próprio antes de LangGraph | Começar direto no framework | Entender o que o framework esconde                  |
+| 2026-12-22 | Um produto em cinco etapas               | Cinco projetos separados    | Profundidade vale mais do que várias demos rasas    |
+
+## Próximo passo
+
+Tarefa 1: ambiente e esqueleto do projeto.
+
+- Iniciar o repositório git e vincular ao GitHub
+- Criar a estrutura de pastas
+- Configurar o ambiente Python e as dependências
+- Subir Postgres com pgvector via Docker
+- Instalar o Ollama e baixar um modelo de chat e um de embeddings
+- Escrever um script que testa a conexão com o banco e com o modelo
+
+Pronto quando: um único comando confirma que o banco responde e que o modelo gera uma resposta.
