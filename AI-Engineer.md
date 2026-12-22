@@ -95,6 +95,7 @@ não geram os números de antes e depois.
 | 2026-12-22 | Postgres com pgvector                    | Banco vetorial dedicado     | Um banco só para busca vetorial e textual           |
 | 2026-12-22 | Loop de agente próprio antes de LangGraph | Começar direto no framework | Entender o que o framework esconde                  |
 | 2026-12-22 | Um produto em cinco etapas               | Cinco projetos separados    | Profundidade vale mais do que várias demos rasas    |
+| 2026-12-22 | uv com Python 3.12 para o ambiente       | venv + pip; Poetry          | Uma ferramenta para versão do Python, ambiente e lock |
 
 ## Próximo passo
 
