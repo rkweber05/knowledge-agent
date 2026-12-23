@@ -107,6 +107,7 @@ não geram os números de antes e depois.
 | 2026-12-23 | Alembic para migrações, com SQL escrito à mão | Arquivos SQL com script próprio; dbmate | Ferramenta padrão em projetos Python; o SQL continua visível |
 | 2026-12-23 | Metadados dos chunks em colunas tipadas  | Coluna JSONB livre          | Uma fonte só, com campos conhecidos; campo novo entra por migração |
 | 2026-12-23 | Índice vetorial HNSW com distância de cosseno | IVFFlat; busca exata sem índice | Padrão com pgvector e pode ser criado com a tabela vazia |
+| 2026-12-23 | Ingestão pula páginas com menos de 200 caracteres e as pastas `readmes` | Indexar os 459 arquivos | Páginas vazias poluem a busca; os READMEs são páginas pessoais de funcionários |
 
 ## Próximo passo
 
