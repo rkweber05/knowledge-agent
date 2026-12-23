@@ -105,13 +105,14 @@ não geram os números de antes e depois.
 
 ## Próximo passo
 
-Tarefa 1: ambiente e esqueleto do projeto.
+Tarefa 1 concluída em 2026-12-23: `uv run python scripts/healthcheck.py` confirma que o banco
+responde e que os modelos geram resposta.
 
-- Iniciar o repositório git e vincular ao GitHub
-- Criar a estrutura de pastas
-- Configurar o ambiente Python e as dependências
-- Subir Postgres com pgvector via Docker
-- Instalar o Ollama e baixar um modelo de chat e um de embeddings
-- Escrever um script que testa a conexão com o banco e com o modelo
+Tarefa 2: corpus e schema do banco.
 
-Pronto quando: um único comando confirma que o banco responde e que o modelo gera uma resposta.
+- Escolher a documentação de um projeto open source
+- Criar a tabela de documentos (origem, título, data)
+- Criar a tabela de chunks (texto, embedding, metadados, referência ao documento)
+- Criar os índices vetorial e textual
+
+Pronto quando: as migrações criam o schema do zero e um documento de teste pode ser inserido e lido.
