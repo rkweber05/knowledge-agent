@@ -108,6 +108,7 @@ não geram os números de antes e depois.
 | 2026-12-23 | Metadados dos chunks em colunas tipadas  | Coluna JSONB livre          | Uma fonte só, com campos conhecidos; campo novo entra por migração |
 | 2026-12-23 | Índice vetorial HNSW com distância de cosseno | IVFFlat; busca exata sem índice | Padrão com pgvector e pode ser criado com a tabela vazia |
 | 2026-12-23 | Ingestão pula páginas com menos de 200 caracteres e as pastas `readmes` | Indexar os 459 arquivos | Páginas vazias poluem a busca; os READMEs são páginas pessoais de funcionários |
+| 2026-12-23 | Chunking por títulos, máximo de 1500 caracteres, sem sobreposição | Tamanho fixo; sobreposição entre chunks | Respeita a estrutura do Handbook; tamanho e sobreposição serão testados com o eval da tarefa 6 |
 
 ## Próximo passo
 
