@@ -104,6 +104,7 @@ não geram os números de antes e depois.
 | 2026-12-23 | `asyncpg` como driver do Postgres        | `psycopg` 3; SQLAlchemy     | Driver assíncrono comum em serviços FastAPI; SQL escrito à mão |
 | 2026-12-23 | `pydantic-settings` para a configuração  | `python-dotenv` puro        | Padrão em projetos FastAPI; valida o `.env` e esconde a senha em logs |
 | 2026-12-23 | Corpus: GitLab Handbook, seções de segurança e pessoas | Docs do FastAPI, do Laravel e do Kubernetes | É o manual interno de uma empresa real, o caso de uso mais comum de RAG |
+| 2026-12-23 | Alembic para migrações, com SQL escrito à mão | Arquivos SQL com script próprio; dbmate | Ferramenta padrão em projetos Python; o SQL continua visível |
 
 ## Próximo passo
 
