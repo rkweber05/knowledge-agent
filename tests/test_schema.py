@@ -1,26 +1,4 @@
-import asyncpg
-import pytest
-
-from knowledge_agent.config import Settings
-
 EMBEDDING = "[" + ",".join(["0.1"] * 1024) + "]"
-
-
-@pytest.fixture
-async def connection():
-    settings = Settings()
-    connection = await asyncpg.connect(
-        host=settings.postgres_host,
-        port=settings.postgres_port,
-        user=settings.postgres_user,
-        password=settings.postgres_password.get_secret_value(),
-        database=settings.postgres_db,
-    )
-    transaction = connection.transaction()
-    await transaction.start()
-    yield connection
-    await transaction.rollback()
-    await connection.close()
 
 
 async def test_document_and_chunk_can_be_inserted_and_read(connection):
