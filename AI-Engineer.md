@@ -109,6 +109,7 @@ não geram os números de antes e depois.
 | 2026-12-23 | Índice vetorial HNSW com distância de cosseno | IVFFlat; busca exata sem índice | Padrão com pgvector e pode ser criado com a tabela vazia |
 | 2026-12-23 | Ingestão pula páginas com menos de 200 caracteres e as pastas `readmes` | Indexar os 459 arquivos | Páginas vazias poluem a busca; os READMEs são páginas pessoais de funcionários |
 | 2026-12-23 | Chunking por títulos, máximo de 1500 caracteres, sem sobreposição | Tamanho fixo; sobreposição entre chunks | Respeita a estrutura do Handbook; tamanho e sobreposição serão testados com o eval da tarefa 6 |
+| 2026-12-23 | Embedding do chunk inclui o `heading_path` antes do texto, em lotes de 32 | Embedding só do texto | Dá contexto a trechos que sozinhos são ambíguos; escolha sem medição, a comparar com "só o texto" no eval da tarefa 6 |
 
 ## Próximo passo
 
