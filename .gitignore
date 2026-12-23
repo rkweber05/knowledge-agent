@@ -4,6 +4,9 @@
 .env.*
 !.env.example
 
+# Corpus baixado por scripts/fetch_corpus.sh: conteúdo de terceiros, não é republicado aqui.
+data/
+
 # Ambiente virtual: é recriado a partir do arquivo de dependências.
 .venv/
 venv/

@@ -18,8 +18,9 @@ documentação interna com citações e executa ações por meio de ferramentas.
 
 É um único produto que evolui em cinco desafios, e não cinco projetos separados.
 
-A base de conhecimento será a documentação de um projeto open source, fazendo o papel de
-"empresa". O projeto será escolhido na tarefa 2.
+A base de conhecimento é um recorte do GitLab Handbook, o manual interno público da GitLab,
+fazendo o papel de "empresa": as seções de segurança e de pessoas, 459 arquivos Markdown
+fixados em um commit e baixados por `scripts/fetch_corpus.sh`.
 
 ## Stack
 
@@ -102,6 +103,7 @@ não geram os números de antes e depois.
 | 2026-12-23 | SDK oficial `ollama` para chamar os modelos | HTTP direto com `httpx`     | Aprender o caminho usado nas empresas; cliente assíncrono pronto |
 | 2026-12-23 | `asyncpg` como driver do Postgres        | `psycopg` 3; SQLAlchemy     | Driver assíncrono comum em serviços FastAPI; SQL escrito à mão |
 | 2026-12-23 | `pydantic-settings` para a configuração  | `python-dotenv` puro        | Padrão em projetos FastAPI; valida o `.env` e esconde a senha em logs |
+| 2026-12-23 | Corpus: GitLab Handbook, seções de segurança e pessoas | Docs do FastAPI, do Laravel e do Kubernetes | É o manual interno de uma empresa real, o caso de uso mais comum de RAG |
 
 ## Próximo passo
 
