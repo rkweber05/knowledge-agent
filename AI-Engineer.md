@@ -99,6 +99,9 @@ não geram os números de antes e depois.
 | 2026-12-22 | Layout src (`src/knowledge_agent/`)      | Layout plano (`app/` na raiz) | API, testes e scripts importam o pacote do mesmo jeito |
 | 2026-12-23 | Chat local com `qwen3:4b`                | `gemma3:4b`; `llama3.2:3b`  | Cabe em 16 GB de RAM e suporta chamada de ferramentas |
 | 2026-12-23 | Embeddings com `bge-m3` (1024 dimensões) | `nomic-embed-text`; `embeddinggemma` | Multilíngue: pergunta em português, documento em inglês |
+| 2026-12-23 | SDK oficial `ollama` para chamar os modelos | HTTP direto com `httpx`     | Aprender o caminho usado nas empresas; cliente assíncrono pronto |
+| 2026-12-23 | `asyncpg` como driver do Postgres        | `psycopg` 3; SQLAlchemy     | Driver assíncrono comum em serviços FastAPI; SQL escrito à mão |
+| 2026-12-23 | `pydantic-settings` para a configuração  | `python-dotenv` puro        | Padrão em projetos FastAPI; valida o `.env` e esconde a senha em logs |
 
 ## Próximo passo
 
