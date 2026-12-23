@@ -97,6 +97,8 @@ não geram os números de antes e depois.
 | 2026-12-22 | Um produto em cinco etapas               | Cinco projetos separados    | Profundidade vale mais do que várias demos rasas    |
 | 2026-12-22 | uv com Python 3.12 para o ambiente       | venv + pip; Poetry          | Uma ferramenta para versão do Python, ambiente e lock |
 | 2026-12-22 | Layout src (`src/knowledge_agent/`)      | Layout plano (`app/` na raiz) | API, testes e scripts importam o pacote do mesmo jeito |
+| 2026-12-23 | Chat local com `qwen3:4b`                | `gemma3:4b`; `llama3.2:3b`  | Cabe em 16 GB de RAM e suporta chamada de ferramentas |
+| 2026-12-23 | Embeddings com `bge-m3` (1024 dimensões) | `nomic-embed-text`; `embeddinggemma` | Multilíngue: pergunta em português, documento em inglês |
 
 ## Próximo passo
 
