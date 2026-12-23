@@ -113,11 +113,16 @@ não geram os números de antes e depois.
 Tarefa 1 concluída em 2026-12-23: `uv run python scripts/healthcheck.py` confirma que o banco
 responde e que os modelos geram resposta.
 
-Tarefa 2: corpus e schema do banco.
+Tarefa 2 concluída em 2026-12-23: `uv run alembic upgrade head` cria o schema do zero e
+`uv run pytest` insere e lê um documento de teste.
 
-- Escolher a documentação de um projeto open source
-- Criar a tabela de documentos (origem, título, data)
-- Criar a tabela de chunks (texto, embedding, metadados, referência ao documento)
-- Criar os índices vetorial e textual
+Tarefa 3: pipeline de ingestão.
 
-Pronto quando: as migrações criam o schema do zero e um documento de teste pode ser inserido e lido.
+- Ler e limpar os arquivos de origem
+- Dividir em chunks respeitando títulos e seções
+- Gerar embeddings em lote
+- Gravar chunks e metadados
+- Tornar a ingestão repetível, sem duplicar ao rodar de novo
+
+Pronto quando: rodar a ingestão duas vezes produz o mesmo número de chunks, e cada chunk aponta
+para o documento e a seção de origem.
