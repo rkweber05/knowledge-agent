@@ -21,6 +21,18 @@ def test_clean_removes_html_tags_and_comments():
     assert clean(text) == "##  Vision\n\nFirst\nSecond"
 
 
+def test_clean_removes_attributes_from_headings():
+    text = "## Package Signing{#package-signing}\n\n### Trust cautiously {.principle #trust}\n\nBody."
+
+    assert clean(text) == "## Package Signing\n\n### Trust cautiously\n\nBody."
+
+
+def test_clean_keeps_braces_outside_headings_and_inside_code():
+    text = "Returns `{.status}` on success.\n\n```\n## Title {#anchor}\n```"
+
+    assert clean(text) == text
+
+
 def test_clean_keeps_angle_brackets_inside_code():
     text = "Name it `FY<yy>-Q<x>`.\n\n```\nop run --env-file=<path>\n```"
 

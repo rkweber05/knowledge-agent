@@ -14,6 +14,7 @@ SHORTCODE = re.compile(r"\{\{[<%].*?[%>]\}\}", re.S)
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 LINE_BREAK = re.compile(r"<br\s*/?>", re.I)
 HTML_TAG = re.compile(r"</?[a-zA-Z][a-zA-Z0-9]*(\s[^>]*)?/?>")
+HEADING_ATTRIBUTES = re.compile(r"^(#{1,6} .*?)[ \t]*\{[.#][^}\n]*\}[ \t]*$", re.M)
 BLANK_LINES = re.compile(r"\n{3,}")
 
 
@@ -36,9 +37,13 @@ def strip_html(text: str) -> str:
     return HTML_TAG.sub("", text)
 
 
+def strip_markup(text: str) -> str:
+    return HEADING_ATTRIBUTES.sub(r"\1", strip_html(text))
+
+
 def clean(text: str) -> str:
     parts = CODE.split(SHORTCODE.sub("", text))
-    cleaned = [part if index % 2 else strip_html(part) for index, part in enumerate(parts)]
+    cleaned = [part if index % 2 else strip_markup(part) for index, part in enumerate(parts)]
     return BLANK_LINES.sub("\n\n", "".join(cleaned)).strip()
 
 
