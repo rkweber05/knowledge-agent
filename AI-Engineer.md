@@ -125,11 +125,15 @@ Tarefa 2 concluída em 2026-12-23: `uv run alembic upgrade head` cria o schema d
 Tarefa 3 concluída em 2026-12-23: `uv run python scripts/ingest.py` grava 363 documentos e
 4213 chunks com embeddings, e rodar de novo mantém os mesmos números sem refazer nada.
 
-Tarefa 4: busca vetorial simples (baseline).
+Tarefa 4 concluída em 2026-12-23: `uv run python scripts/search.py "pergunta"` devolve os k
+chunks mais próximos, com pontuação, caminho dos títulos e URL de origem.
 
-- Gerar o embedding da pergunta
-- Buscar os k chunks mais próximos por similaridade de cosseno
-- Retornar os chunks com pontuação e origem
+Tarefa 5: geração com citações.
 
-Pronto quando: uma função recebe uma pergunta e devolve os k chunks mais próximos com a fonte
-de cada um.
+- Montar o prompt com a pergunta e os chunks numerados
+- Exigir citação da fonte em cada afirmação
+- Recusar quando a resposta não está nas fontes
+- Devolver a resposta com a lista de fontes usadas
+
+Pronto quando: perguntas dentro do corpus recebem resposta com citação, e perguntas fora do
+corpus recebem uma recusa clara.
