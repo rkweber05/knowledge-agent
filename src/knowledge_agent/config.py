@@ -12,5 +12,5 @@ class Settings(BaseSettings):
     postgres_db: str
 
     ollama_host: str = "http://localhost:11434"
-    chat_model: str = "qwen3:4b"
+    chat_model: str = "qwen3.5:4b"
     embedding_model: str = "bge-m3"

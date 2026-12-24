@@ -27,7 +27,7 @@ async def check_chat(client: AsyncClient, model: str) -> str:
     response = await client.chat(
         model=model,
         messages=[{"role": "user", "content": "Reply with the single word: ok"}],
-        think=True,
+        think=False,
     )
     return f"{model} replied {response.message.content.strip()!r}"
 

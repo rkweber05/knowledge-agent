@@ -113,6 +113,8 @@ não geram os números de antes e depois.
 | 2026-12-23 | Biblioteca `pgvector` (Python) para enviar e ler vetores com asyncpg | Converter a lista em texto e usar `::vector` no SQL | Pacote oficial do pgvector; a busca vetorial da tarefa 4 usa o mesmo caminho |
 | 2026-12-23 | Gravação em uma transação por documento | Uma transação para a ingestão inteira | Documento e chunks entram juntos ou não entram; uma falha não desfaz o que já foi gravado |
 | 2026-12-23 | Ingestão incremental com hash SHA-256 do título e do conteúdo de cada documento | Apagar tudo e recarregar; substituir todos os documentos a cada execução | Só refaz o embedding do que mudou: a segunda execução cai de 3 minutos para menos de 1 segundo; `--force` recarrega tudo quando o chunking muda |
+| 2026-12-24 | Chat local com `qwen3.5:4b` e raciocínio desligado, no lugar do `qwen3:4b` | `qwen3:4b`; `qwen2.5:7b`; `llama3.2:3b` | No teste de 10 perguntas com fontes acertou as 10 (6 respostas com citação, 4 recusas), com mediana de 9 s; o `qwen3:4b` gastava o limite de tokens raciocinando e deixou 2 respostas vazias |
+| 2026-12-24 | Citações como marcadores `[n]` no texto, extraídos por expressão regular | Resposta em JSON estruturado | Funciona com streaming (tarefa 9) e os modelos testados já acertaram o formato; o código precisa validar se o número citado existe |
 
 ## Próximo passo
 
