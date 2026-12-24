@@ -1,3 +1,4 @@
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -23,6 +24,10 @@ class SourceDocument:
     title: str
     section: str
     content: str
+
+    @property
+    def content_hash(self) -> str:
+        return hashlib.sha256(f"{self.title}\n{self.content}".encode()).hexdigest()
 
 
 def strip_html(text: str) -> str:

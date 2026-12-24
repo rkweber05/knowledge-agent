@@ -4,8 +4,8 @@ EMBEDDING = "[" + ",".join(["0.1"] * 1024) + "]"
 async def test_document_and_chunk_can_be_inserted_and_read(connection):
     document_id = await connection.fetchval(
         """
-        INSERT INTO documents (source_path, url, title, section, source_commit)
-        VALUES ('test.md', 'https://example.test/test', 'Test', 'security', 'abc123')
+        INSERT INTO documents (source_path, url, title, section, source_commit, content_hash)
+        VALUES ('test.md', 'https://example.test/test', 'Test', 'security', 'abc123', 'hash')
         RETURNING id
         """
     )

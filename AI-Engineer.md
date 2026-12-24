@@ -112,6 +112,7 @@ não geram os números de antes e depois.
 | 2026-12-23 | Embedding do chunk inclui o `heading_path` antes do texto, em lotes de 32 | Embedding só do texto | Dá contexto a trechos que sozinhos são ambíguos; escolha sem medição, a comparar com "só o texto" no eval da tarefa 6 |
 | 2026-12-23 | Biblioteca `pgvector` (Python) para enviar e ler vetores com asyncpg | Converter a lista em texto e usar `::vector` no SQL | Pacote oficial do pgvector; a busca vetorial da tarefa 4 usa o mesmo caminho |
 | 2026-12-23 | Gravação em uma transação por documento | Uma transação para a ingestão inteira | Documento e chunks entram juntos ou não entram; uma falha não desfaz o que já foi gravado |
+| 2026-12-23 | Ingestão incremental com hash SHA-256 do título e do conteúdo de cada documento | Apagar tudo e recarregar; substituir todos os documentos a cada execução | Só refaz o embedding do que mudou: a segunda execução cai de 3 minutos para menos de 1 segundo; `--force` recarrega tudo quando o chunking muda |
 
 ## Próximo passo
 
