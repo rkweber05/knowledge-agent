@@ -122,13 +122,14 @@ responde e que os modelos geram resposta.
 Tarefa 2 concluída em 2026-12-23: `uv run alembic upgrade head` cria o schema do zero e
 `uv run pytest` insere e lê um documento de teste.
 
-Tarefa 3: pipeline de ingestão.
+Tarefa 3 concluída em 2026-12-23: `uv run python scripts/ingest.py` grava 363 documentos e
+4213 chunks com embeddings, e rodar de novo mantém os mesmos números sem refazer nada.
 
-- Ler e limpar os arquivos de origem
-- Dividir em chunks respeitando títulos e seções
-- Gerar embeddings em lote
-- Gravar chunks e metadados
-- Tornar a ingestão repetível, sem duplicar ao rodar de novo
+Tarefa 4: busca vetorial simples (baseline).
 
-Pronto quando: rodar a ingestão duas vezes produz o mesmo número de chunks, e cada chunk aponta
-para o documento e a seção de origem.
+- Gerar o embedding da pergunta
+- Buscar os k chunks mais próximos por similaridade de cosseno
+- Retornar os chunks com pontuação e origem
+
+Pronto quando: uma função recebe uma pergunta e devolve os k chunks mais próximos com a fonte
+de cada um.
