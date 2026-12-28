@@ -6,6 +6,7 @@ from knowledge_agent.retrieval.vector_search import SearchResult
 def result(name: str) -> SearchResult:
     return SearchResult(
         score=0.7,
+        source_path=f"content/handbook/security/{name}.md",
         title="Incident Response",
         url=f"https://example.test/security/{name}/",
         heading_path=f"Incident Response > {name}",

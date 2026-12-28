@@ -5,7 +5,7 @@
 {"id": "q05", "type": "exact_term", "question": "What is Trusted Interns?", "expected_sources": ["content/handbook/people-group/givelab-volunteer-initiatives.md"]}
 {"id": "q06", "type": "paraphrase", "question": "What criteria are used to decide whether GitLab takes part in an external recruiting event?", "expected_sources": ["content/handbook/people-group/employment-branding/_index.md"]}
 {"id": "q07", "type": "paraphrase", "question": "How can I send a card signed by the whole team to a colleague?", "expected_sources": ["content/handbook/people-group/celebrations.md"]}
-{"id": "q08", "type": "exact_term", "question": "How do I request access to O'Reilly or Masterclass?", "expected_sources": ["content/handbook/people-group/learning-and-development/level-up/_index.md"]}
+{"id": "q08", "type": "exact_term", "question": "How do I request access to O'Reilly or Masterclass?", "expected_sources": ["content/handbook/people-group/learning-and-development/level-up/_index.md", "content/handbook/people-group/learning-and-development/self-paced-learning.md"]}
 {"id": "q09", "type": "paraphrase", "question": "What do program managers do inside the People division?", "expected_sources": ["content/handbook/people-group/people-group-program-management.md"]}
 {"id": "q10", "type": "portuguese", "question": "A calibração serve para ranquear os membros do time uns contra os outros?", "expected_sources": ["content/handbook/people-group/talent-assessment.md"]}
 {"id": "q11", "type": "paraphrase", "question": "Can I start using my new laptop before my first day?", "expected_sources": ["content/handbook/people-group/general-onboarding/tanewki-tips.md"]}

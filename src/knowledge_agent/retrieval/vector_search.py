@@ -5,6 +5,7 @@ from ollama import AsyncClient
 
 SEARCH = """
     SELECT 1 - (chunks.embedding <=> $1) AS score,
+           documents.source_path,
            documents.title,
            documents.url,
            chunks.heading_path,
@@ -19,6 +20,7 @@ SEARCH = """
 @dataclass(frozen=True)
 class SearchResult:
     score: float
+    source_path: str
     title: str
     url: str
     heading_path: str

@@ -42,6 +42,7 @@ async def test_closest_chunks_come_first_with_score_and_source(connection):
 
     assert [result.heading_path for result in results] == ["Search Test > Exact", "Search Test > Close"]
     assert [result.score for result in results] == pytest.approx([1.0, 0.8])
+    assert results[0].source_path == DOCUMENT.source_path
     assert results[0].url == DOCUMENT.url
     assert results[0].title == "Search Test"
     assert results[0].content == "Same direction."
