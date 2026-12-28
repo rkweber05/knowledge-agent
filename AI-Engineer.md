@@ -130,12 +130,14 @@ Tarefa 3 concluída em 2026-12-23: `uv run python scripts/ingest.py` grava 363 d
 Tarefa 4 concluída em 2026-12-23: `uv run python scripts/search.py "pergunta"` devolve os k
 chunks mais próximos, com pontuação, caminho dos títulos e URL de origem.
 
-Tarefa 5: geração com citações.
+Tarefa 5 concluída em 2026-12-28: `uv run python scripts/ask.py "pergunta"` responde com
+citações `[n]` e a lista das fontes citadas, e recusa o que não está nas fontes.
 
-- Montar o prompt com a pergunta e os chunks numerados
-- Exigir citação da fonte em cada afirmação
-- Recusar quando a resposta não está nas fontes
-- Devolver a resposta com a lista de fontes usadas
+Tarefa 6: dataset de avaliação e métricas.
 
-Pronto quando: perguntas dentro do corpus recebem resposta com citação, e perguntas fora do
-corpus recebem uma recusa clara.
+- Escrever de 30 a 50 perguntas com a fonte correta esperada
+- Implementar recall@k e MRR
+- Rodar a avaliação sobre o baseline da tarefa 4
+- Registrar o resultado na página de métricas
+
+Pronto quando: um comando roda a avaliação e imprime recall@k e MRR do baseline.
