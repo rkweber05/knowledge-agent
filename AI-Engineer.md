@@ -115,6 +115,8 @@ não geram os números de antes e depois.
 | 2026-12-23 | Ingestão incremental com hash SHA-256 do título e do conteúdo de cada documento | Apagar tudo e recarregar; substituir todos os documentos a cada execução | Só refaz o embedding do que mudou: a segunda execução cai de 3 minutos para menos de 1 segundo; `--force` recarrega tudo quando o chunking muda |
 | 2026-12-24 | Chat local com `qwen3.5:4b` e raciocínio desligado, no lugar do `qwen3:4b` | `qwen3:4b`; `qwen2.5:7b`; `llama3.2:3b` | No teste de 10 perguntas com fontes acertou as 10 (6 respostas com citação, 4 recusas), com mediana de 9 s; o `qwen3:4b` gastava o limite de tokens raciocinando e deixou 2 respostas vazias |
 | 2026-12-24 | Citações como marcadores `[n]` no texto, extraídos por expressão regular | Resposta em JSON estruturado | Funciona com streaming (tarefa 9) e os modelos testados já acertaram o formato; o código precisa validar se o número citado existe |
+| 2026-12-28 | Dataset de avaliação escrito à mão: 46 perguntas a partir de páginas sorteadas do corpus | Perguntas geradas pelo modelo | Pergunta gerada repete o vocabulário do chunk e infla os números, principalmente os da busca textual da tarefa 7 |
+| 2026-12-28 | Fonte esperada anotada por documento (`source_path`) | Por chunk; por documento e seção | A anotação sobrevive ao re-chunking, o que permite comparar tamanhos de chunk; se o recall@5 do baseline passar de 0,95, refinar para documento e seção |
 
 ## Próximo passo
 
