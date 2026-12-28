@@ -1,9 +1,9 @@
 Rank = int | None
 
 
-def first_hit_rank(retrieved_sources: list[str], expected_sources: list[str]) -> Rank:
-    for rank, source in enumerate(retrieved_sources, start=1):
-        if source in expected_sources:
+def first_hit_rank(hits: list[bool]) -> Rank:
+    for rank, hit in enumerate(hits, start=1):
+        if hit:
             return rank
     return None
 

@@ -9,7 +9,7 @@ from knowledge_agent.config import Settings
 from knowledge_agent.db import connect
 from knowledge_agent.evaluation.dataset import EvalQuestion, load_questions
 from knowledge_agent.evaluation.metrics import Rank, mean_reciprocal_rank, recall_at_k
-from knowledge_agent.evaluation.runner import evaluate, missing_sources
+from knowledge_agent.evaluation.runner import QuestionRanks, evaluate, missing_sources
 from knowledge_agent.ingestion.store import stored_hashes
 from knowledge_agent.retrieval.vector_search import vector_search
 
@@ -31,21 +31,24 @@ def ranks_by_type(questions: list[EvalQuestion], ranks: list[Rank]) -> dict[str,
     return grouped
 
 
-def show_metrics(questions: list[EvalQuestion], ranks: list[Rank]) -> None:
+def show_metrics(level: str, questions: list[EvalQuestion], ranks: list[Rank]) -> None:
     columns = "".join(f"{f'recall@{k}':>10}" for k in CUTOFFS)
-    print(f"{'':<12}{'n':>4}{columns}{f'MRR@{DEPTH}':>10}")
+    print(f"\n{level:<12}{'n':>4}{columns}{f'MRR@{DEPTH}':>10}")
     print(metrics_row("all", ranks))
     for question_type, type_ranks in sorted(ranks_by_type(questions, ranks).items()):
         print(metrics_row(question_type, type_ranks))
 
 
-def show_misses(questions: list[EvalQuestion], ranks: list[Rank]) -> None:
-    print(f"\nExpected source outside the first {MISS_CUTOFF}:")
+def position(rank: Rank) -> str:
+    return f"rank {rank}" if rank else "not found"
+
+
+def show_misses(questions: list[EvalQuestion], ranks: list[QuestionRanks]) -> None:
+    print(f"\nExpected section outside the first {MISS_CUTOFF} (document, section):")
     for question, rank in zip(questions, ranks, strict=True):
-        if rank is not None and rank <= MISS_CUTOFF:
+        if rank.section is not None and rank.section <= MISS_CUTOFF:
             continue
-        position = f"rank {rank}" if rank else "not found"
-        print(f"  {question.id}  {position:<9}  {question.question}")
+        print(f"  {question.id}  {position(rank.document):<9}  {position(rank.section):<9}  {question.question}")
 
 
 async def main() -> None:
@@ -61,7 +64,8 @@ async def main() -> None:
         ranks = await evaluate(search, questions, DEPTH)
     finally:
         await connection.close()
-    show_metrics(questions, ranks)
+    show_metrics("document", questions, [rank.document for rank in ranks])
+    show_metrics("section", questions, [rank.section for rank in ranks])
     show_misses(questions, ranks)
 
 

@@ -2,19 +2,13 @@ import pytest
 
 from knowledge_agent.evaluation.metrics import first_hit_rank, mean_reciprocal_rank, recall_at_k
 
-RETRIEVED = ["security/a.md", "security/b.md", "security/b.md", "people/c.md"]
+
+def test_rank_is_the_position_of_the_first_hit():
+    assert first_hit_rank([False, True, True, False]) == 2
 
 
-def test_rank_is_the_position_of_the_first_expected_source():
-    assert first_hit_rank(RETRIEVED, ["security/b.md"]) == 2
-
-
-def test_any_of_the_expected_sources_counts_as_a_hit():
-    assert first_hit_rank(RETRIEVED, ["people/z.md", "people/c.md"]) == 4
-
-
-def test_rank_is_none_when_no_expected_source_was_retrieved():
-    assert first_hit_rank(RETRIEVED, ["people/z.md"]) is None
+def test_rank_is_none_when_nothing_hit():
+    assert first_hit_rank([False, False]) is None
 
 
 def test_recall_at_k_is_the_share_of_questions_with_a_hit_in_the_first_k():

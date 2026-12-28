@@ -117,6 +117,7 @@ não geram os números de antes e depois.
 | 2026-12-24 | Citações como marcadores `[n]` no texto, extraídos por expressão regular | Resposta em JSON estruturado | Funciona com streaming (tarefa 9) e os modelos testados já acertaram o formato; o código precisa validar se o número citado existe |
 | 2026-12-28 | Dataset de avaliação escrito à mão: 46 perguntas a partir de páginas sorteadas do corpus | Perguntas geradas pelo modelo | Pergunta gerada repete o vocabulário do chunk e infla os números, principalmente os da busca textual da tarefa 7 |
 | 2026-12-28 | Fonte esperada anotada por documento (`source_path`) | Por chunk; por documento e seção | A anotação sobrevive ao re-chunking, o que permite comparar tamanhos de chunk; se o recall@5 do baseline passar de 0,95, refinar para documento e seção |
+| 2026-12-28 | Fonte esperada anotada por documento e seção; o acerto por seção é a métrica principal | Só por documento; acrescentar perguntas difíceis | Por documento o baseline deu recall@5 de 0,978 e não sobrava espaço para medir melhorias; por seção deu 0,935, com recall@1 de 0,783 |
 
 ## Próximo passo
 
