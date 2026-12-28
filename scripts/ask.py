@@ -5,8 +5,9 @@ from ollama import AsyncClient
 
 from knowledge_agent.config import Settings
 from knowledge_agent.db import connect
+from knowledge_agent.generation.answer import Answer, build_answer
 from knowledge_agent.generation.generator import generate_answer
-from knowledge_agent.retrieval.vector_search import SearchResult, vector_search
+from knowledge_agent.retrieval.vector_search import vector_search
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -16,9 +17,14 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def show_source(number: int, result: SearchResult) -> None:
-    print(f"[{number}] {result.heading_path}")
-    print(f"    {result.url}")
+def show(answer: Answer) -> None:
+    print(answer.text)
+    if not answer.sources:
+        return
+    print("\nSources:")
+    for source in answer.sources:
+        print(f"[{source.number}] {source.heading_path}")
+        print(f"    {source.url}")
 
 
 async def main() -> None:
@@ -32,10 +38,8 @@ async def main() -> None:
         )
     finally:
         await connection.close()
-    answer = await generate_answer(client, settings.chat_model, arguments.question, results)
-    print(f"{answer}\n\nSources:")
-    for number, result in enumerate(results, start=1):
-        show_source(number, result)
+    text = await generate_answer(client, settings.chat_model, arguments.question, results)
+    show(build_answer(text, results))
 
 
 if __name__ == "__main__":
