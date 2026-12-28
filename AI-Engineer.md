@@ -118,6 +118,7 @@ não geram os números de antes e depois.
 | 2026-12-28 | Dataset de avaliação escrito à mão: 46 perguntas a partir de páginas sorteadas do corpus | Perguntas geradas pelo modelo | Pergunta gerada repete o vocabulário do chunk e infla os números, principalmente os da busca textual da tarefa 7 |
 | 2026-12-28 | Fonte esperada anotada por documento (`source_path`) | Por chunk; por documento e seção | A anotação sobrevive ao re-chunking, o que permite comparar tamanhos de chunk; se o recall@5 do baseline passar de 0,95, refinar para documento e seção |
 | 2026-12-28 | Fonte esperada anotada por documento e seção; o acerto por seção é a métrica principal | Só por documento; acrescentar perguntas difíceis | Por documento o baseline deu recall@5 de 0,978 e não sobrava espaço para medir melhorias; por seção deu 0,935, com recall@1 de 0,783 |
+| 2026-12-28 | Busca textual nativa do Postgres, com OR entre os termos da pergunta e `ts_rank` normalizado pelo tamanho do chunk | AND entre os termos (`websearch_to_tsquery`); `ts_rank_cd`; extensão de BM25 | Medido nas 46 perguntas, recall@5 por seção: AND dá 0,239 e não devolve nada em 33 perguntas; OR com `ts_rank` normalizado dá 0,565; OR com `ts_rank_cd` dá 0,304 |
 
 ## Próximo passo
 
