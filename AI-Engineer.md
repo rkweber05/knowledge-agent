@@ -136,11 +136,15 @@ chunks mais próximos, com pontuação, caminho dos títulos e URL de origem.
 Tarefa 5 concluída em 2026-12-28: `uv run python scripts/ask.py "pergunta"` responde com
 citações `[n]` e a lista das fontes citadas, e recusa o que não está nas fontes.
 
-Tarefa 6: dataset de avaliação e métricas.
+Tarefa 6 concluída em 2026-12-28: `uv run python scripts/evaluate.py` roda as 46 perguntas de
+`evals/questions.jsonl` na busca vetorial e imprime recall@k e MRR. Baseline por seção:
+recall@1 de 0,783, recall@5 de 0,935 e MRR@10 de 0,860. Por documento: recall@5 de 0,978.
 
-- Escrever de 30 a 50 perguntas com a fonte correta esperada
-- Implementar recall@k e MRR
-- Rodar a avaliação sobre o baseline da tarefa 4
-- Registrar o resultado na página de métricas
+Tarefa 7: busca híbrida.
 
-Pronto quando: um comando roda a avaliação e imprime recall@k e MRR do baseline.
+- Implementar a busca textual no Postgres
+- Rodar as duas buscas em paralelo
+- Fundir os rankings com Reciprocal Rank Fusion
+- Rodar a avaliação e comparar com o baseline
+
+Pronto quando: a tabela de métricas mostra o antes e o depois da busca híbrida.
