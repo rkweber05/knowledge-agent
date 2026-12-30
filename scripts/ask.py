@@ -7,7 +7,7 @@ from knowledge_agent.config import Settings
 from knowledge_agent.db import connect
 from knowledge_agent.generation.answer import Answer, build_answer
 from knowledge_agent.generation.generator import generate_answer
-from knowledge_agent.retrieval.vector_search import vector_search
+from knowledge_agent.retrieval.search import DEFAULT_MODE, build_search
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -33,9 +33,8 @@ async def main() -> None:
     client = AsyncClient(host=settings.ollama_host)
     connection = await connect(settings)
     try:
-        results = await vector_search(
-            connection, client, settings.embedding_model, arguments.question, arguments.k
-        )
+        search = build_search(DEFAULT_MODE, connection, client, settings)
+        results = await search(arguments.question, arguments.k)
     finally:
         await connection.close()
     text = await generate_answer(client, settings.chat_model, arguments.question, results)

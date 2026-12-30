@@ -14,3 +14,4 @@ class Settings(BaseSettings):
     ollama_host: str = "http://localhost:11434"
     chat_model: str = "qwen3.5:4b"
     embedding_model: str = "bge-m3"
+    reranker_model: str = "BAAI/bge-reranker-v2-m3"
