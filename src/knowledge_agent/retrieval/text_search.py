@@ -3,7 +3,8 @@ import asyncpg
 from knowledge_agent.retrieval.vector_search import SearchResult
 
 SEARCH = """
-    SELECT ts_rank(chunks.search_vector, question.any_term, 1) AS score,
+    SELECT chunks.id AS chunk_id,
+           ts_rank(chunks.search_vector, question.any_term, 1) AS score,
            documents.source_path,
            documents.title,
            documents.url,

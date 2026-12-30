@@ -6,6 +6,7 @@ QUESTION = "How do I report a security incident?"
 
 def result(heading_path: str, content: str) -> SearchResult:
     return SearchResult(
+        chunk_id=1,
         score=0.7,
         source_path="content/handbook/security/incident-response.md",
         title="Incident Response",

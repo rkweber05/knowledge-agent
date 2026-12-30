@@ -1,6 +1,6 @@
+import argparse
 import asyncio
 from collections import defaultdict
-from functools import partial
 from pathlib import Path
 
 from ollama import AsyncClient
@@ -11,7 +11,7 @@ from knowledge_agent.evaluation.dataset import EvalQuestion, load_questions
 from knowledge_agent.evaluation.metrics import Rank, mean_reciprocal_rank, recall_at_k
 from knowledge_agent.evaluation.runner import QuestionRanks, evaluate, missing_sources
 from knowledge_agent.ingestion.store import stored_hashes
-from knowledge_agent.retrieval.vector_search import vector_search
+from knowledge_agent.retrieval.search import SEARCH_MODES, build_search
 
 QUESTIONS_PATH = Path(__file__).parent.parent / "evals" / "questions.jsonl"
 CUTOFFS = (1, 3, 5, 10)
@@ -51,7 +51,14 @@ def show_misses(questions: list[EvalQuestion], ranks: list[QuestionRanks]) -> No
         print(f"  {question.id}  {position(rank.document):<9}  {position(rank.section):<9}  {question.question}")
 
 
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Evaluate a search on the question dataset.")
+    parser.add_argument("--mode", choices=SEARCH_MODES, default="vector")
+    return parser.parse_args()
+
+
 async def main() -> None:
+    arguments = parse_arguments()
     settings = Settings()
     questions = load_questions(QUESTIONS_PATH)
     client = AsyncClient(host=settings.ollama_host)
@@ -60,7 +67,7 @@ async def main() -> None:
         missing = missing_sources(questions, set(await stored_hashes(connection)))
         if missing:
             raise SystemExit(f"Expected sources missing from the database: {missing}")
-        search = partial(vector_search, connection, client, settings.embedding_model)
+        search = build_search(arguments.mode, connection, client, settings.embedding_model)
         ranks = await evaluate(search, questions, DEPTH)
     finally:
         await connection.close()

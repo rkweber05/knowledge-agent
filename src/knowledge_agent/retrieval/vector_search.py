@@ -4,7 +4,8 @@ import asyncpg
 from ollama import AsyncClient
 
 SEARCH = """
-    SELECT 1 - (chunks.embedding <=> $1) AS score,
+    SELECT chunks.id AS chunk_id,
+           1 - (chunks.embedding <=> $1) AS score,
            documents.source_path,
            documents.title,
            documents.url,
@@ -19,6 +20,7 @@ SEARCH = """
 
 @dataclass(frozen=True)
 class SearchResult:
+    chunk_id: int
     score: float
     source_path: str
     title: str
@@ -32,6 +34,13 @@ async def embed_question(client: AsyncClient, model: str, question: str) -> list
     return response.embeddings[0]
 
 
+async def search_by_embedding(
+    connection: asyncpg.Connection, embedding: list[float], k: int
+) -> list[SearchResult]:
+    rows = await connection.fetch(SEARCH, embedding, k)
+    return [SearchResult(**row) for row in rows]
+
+
 async def vector_search(
     connection: asyncpg.Connection,
     client: AsyncClient,
@@ -40,5 +49,4 @@ async def vector_search(
     k: int = 5,
 ) -> list[SearchResult]:
     embedding = await embed_question(client, model, question)
-    rows = await connection.fetch(SEARCH, embedding, k)
-    return [SearchResult(**row) for row in rows]
+    return await search_by_embedding(connection, embedding, k)

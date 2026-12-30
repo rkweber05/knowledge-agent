@@ -7,6 +7,7 @@ from knowledge_agent.retrieval.vector_search import SearchResult
 QUESTION = "How do I report a security incident?"
 RESULTS = [
     SearchResult(
+        chunk_id=1,
         score=0.7,
         source_path="content/handbook/security/incident-response.md",
         title="Incident Response",

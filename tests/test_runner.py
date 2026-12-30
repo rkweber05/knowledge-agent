@@ -11,6 +11,7 @@ RANKING = [("security/a.md", "Reviews"), ("security/b.md", "Scope"), ("security/
 
 def result(source_path: str, section: str) -> SearchResult:
     return SearchResult(
+        chunk_id=1,
         score=0.5,
         source_path=source_path,
         title="Title",

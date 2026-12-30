@@ -5,6 +5,7 @@ from knowledge_agent.retrieval.vector_search import SearchResult
 
 def result(name: str) -> SearchResult:
     return SearchResult(
+        chunk_id=1,
         score=0.7,
         source_path=f"content/handbook/security/{name}.md",
         title="Incident Response",

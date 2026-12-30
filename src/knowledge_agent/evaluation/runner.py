@@ -1,12 +1,9 @@
-from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
 from knowledge_agent.evaluation.dataset import EvalQuestion
 from knowledge_agent.evaluation.matching import matches_document, matches_section
 from knowledge_agent.evaluation.metrics import Rank, first_hit_rank
-from knowledge_agent.retrieval.vector_search import SearchResult
-
-Search = Callable[[str, int], Awaitable[list[SearchResult]]]
+from knowledge_agent.retrieval.search import Search
 
 
 @dataclass(frozen=True)

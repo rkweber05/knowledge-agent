@@ -13,6 +13,7 @@ QUESTION = EvalQuestion(
 
 def result(heading_path: str, content: str = "Text.", source_path: str = PAGE) -> SearchResult:
     return SearchResult(
+        chunk_id=1,
         score=0.5,
         source_path=source_path,
         title="Access Policy",
