@@ -31,6 +31,13 @@ def cited_numbers(text: str, source_count: int) -> list[int]:
     return sorted(number for number in numbers if 1 <= number <= source_count)
 
 
+def numbered_sources(results: list[SearchResult]) -> list[Source]:
+    return [
+        Source(number, result.heading_path, result.url)
+        for number, result in enumerate(results, start=1)
+    ]
+
+
 def cited_sources(text: str, results: list[SearchResult]) -> list[Source]:
     return [
         Source(number, results[number - 1].heading_path, results[number - 1].url)

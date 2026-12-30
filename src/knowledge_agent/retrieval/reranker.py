@@ -1,4 +1,5 @@
 from dataclasses import replace
+from functools import cache
 from typing import Protocol
 
 from knowledge_agent.retrieval.vector_search import SearchResult
@@ -11,6 +12,7 @@ class Scorer(Protocol):
     def predict(self, pairs: list[tuple[str, str]], batch_size: int) -> list[float]: ...
 
 
+@cache
 def load_reranker(model: str) -> Scorer:
     # Imported here because loading torch takes seconds and only the rerank mode needs it.
     import torch

@@ -1,4 +1,4 @@
-from knowledge_agent.generation.answer import Source, build_answer
+from knowledge_agent.generation.answer import Source, build_answer, numbered_sources
 from knowledge_agent.generation.prompt import REFUSAL
 from knowledge_agent.retrieval.vector_search import SearchResult
 
@@ -52,3 +52,12 @@ def test_answer_without_citations_is_not_a_refusal():
 
     assert answer.refused is False
     assert answer.sources == []
+
+
+def test_numbered_sources_follow_the_order_of_the_results():
+    sources = numbered_sources([result("incident"), result("laptop")])
+
+    assert [(source.number, source.heading_path) for source in sources] == [
+        (1, result("incident").heading_path),
+        (2, result("laptop").heading_path),
+    ]

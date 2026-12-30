@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from knowledge_agent.generation.generator import OPTIONS, generate_answer
+from knowledge_agent.generation.generator import OPTIONS, generate_answer, stream_answer
 from knowledge_agent.generation.prompt import build_messages
 from knowledge_agent.retrieval.vector_search import SearchResult
 
@@ -49,3 +49,34 @@ async def test_model_receives_the_prompt_with_thinking_off():
             "options": OPTIONS,
         }
     ]
+
+
+class FakeStreamClient:
+    def __init__(self, pieces: list[str]) -> None:
+        self.pieces = pieces
+        self.calls: list[dict] = []
+
+    async def chat(self, **arguments):
+        self.calls.append(arguments)
+        return self.chunks()
+
+    async def chunks(self):
+        for piece in self.pieces:
+            yield SimpleNamespace(message=SimpleNamespace(content=piece))
+
+
+async def test_stream_yields_the_chunks_of_the_model_in_order():
+    client = FakeStreamClient(["Page the ", "on-call engineer [1]."])
+
+    chunks = [chunk async for chunk in stream_answer(client, "fake-model", QUESTION, RESULTS)]
+
+    assert [chunk.message.content for chunk in chunks] == ["Page the ", "on-call engineer [1]."]
+
+
+async def test_stream_asks_the_model_for_a_streamed_reply():
+    client = FakeStreamClient(["Page the on-call engineer [1]."])
+
+    [chunk async for chunk in stream_answer(client, "fake-model", QUESTION, RESULTS)]
+
+    assert client.calls[0]["stream"] is True
+    assert client.calls[0]["think"] is False
