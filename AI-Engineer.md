@@ -123,6 +123,7 @@ não geram os números de antes e depois.
 | 2026-12-29 | Reranker `BAAI/bge-reranker-v2-m3` rodando no processo Python com `sentence-transformers`, em meia precisão, sobre 20 candidatos da busca vetorial | `gte-multilingual-reranker-base`; `qwen3.5:4b` como reranker; build não oficial do Ollama com rota de reranking | O Ollama 0.40.25 não tem rota de reranking; o modelo é multilíngue e da mesma família do `bge-m3`. Em meia precisão o reranking leva 0,5 s por pergunta contra 2,5 s em precisão cheia, com os mesmos números de qualidade |
 | 2026-12-29 | Reranking ligado por padrão em `ask.py`, `search.py` e `evaluate.py` | Manter desligado, como modo opcional | Por seção, nas 46 perguntas: recall@5 de 0,978 contra 0,935 da vetorial e recall@10 de 1,000 contra 0,978; recall@1 de 0,761 contra 0,783 e MRR igual (0,861 contra 0,860). A busca passa de 54 ms para 565 ms por pergunta (p50), pouco perto dos 8 a 20 s da geração. Evidência fraca: o saldo é de 2 perguntas |
 | 2026-12-29 | API em FastAPI com streaming por Server-Sent Events: `POST /ask` envia os eventos `sources`, `token` e `done` | NDJSON (um JSON por linha); WebSocket | SSE é o formato das APIs da OpenAI e da Anthropic, é nativo no FastAPI e cada evento tem um tipo. As fontes recuperadas vão antes do texto porque a busca termina em 0,6 s; as citadas só são conhecidas no fim |
+| 2026-12-29 | Latência e tokens registrados em uma linha de log JSON por requisição, sem o texto da pergunta; os mesmos números vão no evento `done` | Gravar em tabela no Postgres; registrar também o texto da pergunta | É o mínimo que a tarefa pede; a tabela e os traces ficam para o desafio 2. A pergunta pode conter dado pessoal, então o log guarda só o tamanho dela |
 
 ## Próximo passo
 
@@ -155,12 +156,18 @@ Tarefa 8 concluída em 2026-12-29: a busca padrão passou a ser a vetorial com r
 com latência de 565 ms por pergunta (p50). `uv run python scripts/evaluate.py --mode vector`
 mede o baseline sem reranking.
 
-Tarefa 9: API com streaming.
+Tarefa 9 concluída em 2026-12-29: `uv run uvicorn knowledge_agent.api:app` sobe a API, e
+`POST /ask` transmite por Server-Sent Events as fontes, a resposta em pedaços e um fechamento
+com as fontes citadas, a latência e os tokens. Nas 46 perguntas, uma por vez: tempo até o
+primeiro token de 1,5 s (p50) e 2,3 s (p95); tempo total de 4,7 s (p50) e 11,1 s (p95).
 
-- Criar o endpoint de pergunta em FastAPI
-- Transmitir a resposta em streaming
-- Devolver as fontes junto com a resposta
-- Registrar latência e tokens por requisição
+Tarefa 10: README com arquitetura e métricas.
 
-Pronto quando: uma chamada à API mostra a resposta chegando aos poucos, com as fontes e o
-tempo até o primeiro token registrados.
+- Escrever o resumo do problema e da solução
+- Incluir o diagrama de arquitetura
+- Incluir a tabela de métricas antes e depois
+- Listar as decisões tomadas e as alternativas descartadas
+- Gravar um vídeo curto de demonstração
+
+Pronto quando: alguém que nunca viu o projeto entende em dois minutos o que ele faz e quais
+resultados alcançou.
