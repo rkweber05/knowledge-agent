@@ -119,6 +119,7 @@ não geram os números de antes e depois.
 | 2026-12-28 | Fonte esperada anotada por documento (`source_path`) | Por chunk; por documento e seção | A anotação sobrevive ao re-chunking, o que permite comparar tamanhos de chunk; se o recall@5 do baseline passar de 0,95, refinar para documento e seção |
 | 2026-12-28 | Fonte esperada anotada por documento e seção; o acerto por seção é a métrica principal | Só por documento; acrescentar perguntas difíceis | Por documento o baseline deu recall@5 de 0,978 e não sobrava espaço para medir melhorias; por seção deu 0,935, com recall@1 de 0,783 |
 | 2026-12-28 | Busca textual nativa do Postgres, com OR entre os termos da pergunta e `ts_rank` normalizado pelo tamanho do chunk | AND entre os termos (`websearch_to_tsquery`); `ts_rank_cd`; extensão de BM25 | Medido nas 46 perguntas, recall@5 por seção: AND dá 0,239 e não devolve nada em 33 perguntas; OR com `ts_rank` normalizado dá 0,565; OR com `ts_rank_cd` dá 0,304 |
+| 2026-12-28 | A busca vetorial continua sendo o padrão; a busca híbrida com RRF fica no código como modo opcional | Adotar a híbrida como padrão; acrescentar perguntas com siglas e identificadores e medir de novo; trocar o `ts_rank` por BM25 com uma extensão | Medido nas 46 perguntas, por seção: a híbrida dá recall@5 de 0,891 e MRR de 0,731, contra 0,935 e 0,860 da vetorial. A busca textual não acha nenhuma seção em posição melhor que a vetorial. O dataset não tem perguntas com código ou sigla rara, então o resultado vale para estas perguntas |
 
 ## Próximo passo
 
@@ -141,11 +142,17 @@ Tarefa 6 concluída em 2026-12-28: `uv run python scripts/evaluate.py` roda as 4
 `evals/questions.jsonl` na busca vetorial e imprime recall@k e MRR. Baseline por seção:
 recall@1 de 0,783, recall@5 de 0,935 e MRR@10 de 0,860. Por documento: recall@5 de 0,978.
 
-Tarefa 7: busca híbrida.
+Tarefa 7 concluída em 2026-12-28: `uv run python scripts/evaluate.py --mode hybrid` mede a
+busca híbrida (textual + vetorial, fundidas com Reciprocal Rank Fusion). Ela ficou abaixo do
+baseline: por seção, recall@5 de 0,891 e MRR@10 de 0,731. A busca vetorial continua sendo o
+padrão e a híbrida fica como modo opcional (`--mode hybrid` em `search.py` e `evaluate.py`).
 
-- Implementar a busca textual no Postgres
-- Rodar as duas buscas em paralelo
-- Fundir os rankings com Reciprocal Rank Fusion
-- Rodar a avaliação e comparar com o baseline
+Tarefa 8: reranking.
 
-Pronto quando: a tabela de métricas mostra o antes e o depois da busca híbrida.
+- Recuperar mais candidatos do que o necessário
+- Reordenar com um modelo de reranking local
+- Medir o ganho de qualidade e o aumento de latência
+- Decidir se o reranking fica ligado por padrão
+
+Pronto quando: a decisão está registrada com os números de qualidade e latência que a
+justificam.
