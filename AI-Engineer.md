@@ -120,6 +120,8 @@ não geram os números de antes e depois.
 | 2026-12-28 | Fonte esperada anotada por documento e seção; o acerto por seção é a métrica principal | Só por documento; acrescentar perguntas difíceis | Por documento o baseline deu recall@5 de 0,978 e não sobrava espaço para medir melhorias; por seção deu 0,935, com recall@1 de 0,783 |
 | 2026-12-28 | Busca textual nativa do Postgres, com OR entre os termos da pergunta e `ts_rank` normalizado pelo tamanho do chunk | AND entre os termos (`websearch_to_tsquery`); `ts_rank_cd`; extensão de BM25 | Medido nas 46 perguntas, recall@5 por seção: AND dá 0,239 e não devolve nada em 33 perguntas; OR com `ts_rank` normalizado dá 0,565; OR com `ts_rank_cd` dá 0,304 |
 | 2026-12-28 | A busca vetorial continua sendo o padrão; a busca híbrida com RRF fica no código como modo opcional | Adotar a híbrida como padrão; acrescentar perguntas com siglas e identificadores e medir de novo; trocar o `ts_rank` por BM25 com uma extensão | Medido nas 46 perguntas, por seção: a híbrida dá recall@5 de 0,891 e MRR de 0,731, contra 0,935 e 0,860 da vetorial. A busca textual não acha nenhuma seção em posição melhor que a vetorial. O dataset não tem perguntas com código ou sigla rara, então o resultado vale para estas perguntas |
+| 2026-12-29 | Reranker `BAAI/bge-reranker-v2-m3` rodando no processo Python com `sentence-transformers`, em meia precisão, sobre 20 candidatos da busca vetorial | `gte-multilingual-reranker-base`; `qwen3.5:4b` como reranker; build não oficial do Ollama com rota de reranking | O Ollama 0.40.25 não tem rota de reranking; o modelo é multilíngue e da mesma família do `bge-m3`. Em meia precisão o reranking leva 0,5 s por pergunta contra 2,5 s em precisão cheia, com os mesmos números de qualidade |
+| 2026-12-29 | Reranking ligado por padrão em `ask.py`, `search.py` e `evaluate.py` | Manter desligado, como modo opcional | Por seção, nas 46 perguntas: recall@5 de 0,978 contra 0,935 da vetorial e recall@10 de 1,000 contra 0,978; recall@1 de 0,761 contra 0,783 e MRR igual (0,861 contra 0,860). A busca passa de 54 ms para 565 ms por pergunta (p50), pouco perto dos 8 a 20 s da geração. Evidência fraca: o saldo é de 2 perguntas |
 
 ## Próximo passo
 
@@ -147,12 +149,17 @@ busca híbrida (textual + vetorial, fundidas com Reciprocal Rank Fusion). Ela fi
 baseline: por seção, recall@5 de 0,891 e MRR@10 de 0,731. A busca vetorial continua sendo o
 padrão e a híbrida fica como modo opcional (`--mode hybrid` em `search.py` e `evaluate.py`).
 
-Tarefa 8: reranking.
+Tarefa 8 concluída em 2026-12-29: a busca padrão passou a ser a vetorial com reranking
+(`bge-reranker-v2-m3` sobre 20 candidatos). Por seção, recall@5 de 0,978 e MRR@10 de 0,861,
+com latência de 565 ms por pergunta (p50). `uv run python scripts/evaluate.py --mode vector`
+mede o baseline sem reranking.
 
-- Recuperar mais candidatos do que o necessário
-- Reordenar com um modelo de reranking local
-- Medir o ganho de qualidade e o aumento de latência
-- Decidir se o reranking fica ligado por padrão
+Tarefa 9: API com streaming.
 
-Pronto quando: a decisão está registrada com os números de qualidade e latência que a
-justificam.
+- Criar o endpoint de pergunta em FastAPI
+- Transmitir a resposta em streaming
+- Devolver as fontes junto com a resposta
+- Registrar latência e tokens por requisição
+
+Pronto quando: uma chamada à API mostra a resposta chegando aos poucos, com as fontes e o
+tempo até o primeiro token registrados.
