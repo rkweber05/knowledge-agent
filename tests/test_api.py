@@ -1,4 +1,5 @@
 import json
+import logging
 from types import SimpleNamespace
 
 import pytest
@@ -35,7 +36,10 @@ def use_fakes(pieces: list[str]) -> list[tuple[str, int]]:
 
     async def answer_stream(question: str, results: list[SearchResult]):
         for piece in pieces:
-            yield SimpleNamespace(message=SimpleNamespace(content=piece))
+            yield SimpleNamespace(message=SimpleNamespace(content=piece), done=False)
+        yield SimpleNamespace(
+            message=SimpleNamespace(content=""), done=True, prompt_eval_count=900, eval_count=12
+        )
 
     app.dependency_overrides[get_search] = lambda: search
     app.dependency_overrides[get_answer_stream] = lambda: answer_stream
@@ -85,8 +89,10 @@ async def test_sources_come_first_then_the_tokens_then_done():
         ),
         ("token", {"text": "Email "}),
         ("token", {"text": "security [2]."}),
-        ("done", {"refused": False, "cited": [2]}),
-    ]
+    ] + events[-1:]
+    assert events[-1][0] == "done"
+    assert events[-1][1]["refused"] is False
+    assert events[-1][1]["cited"] == [2]
 
 
 async def test_refusal_is_reported_without_cited_sources():
@@ -94,7 +100,34 @@ async def test_refusal_is_reported_without_cited_sources():
 
     events = parse_events((await post_ask({"question": QUESTION})).text)
 
-    assert events[-1] == ("done", {"refused": True, "cited": []})
+    assert events[-1][1]["refused"] is True
+    assert events[-1][1]["cited"] == []
+
+
+async def test_done_reports_the_timings_and_the_token_counts():
+    use_fakes(["Email ", "security [2]."])
+
+    done = parse_events((await post_ask({"question": QUESTION})).text)[-1][1]
+
+    assert 0 <= done["search_ms"] <= done["first_token_ms"] <= done["total_ms"]
+    assert done["prompt_tokens"] == 900
+    assert done["completion_tokens"] == 12
+
+
+async def test_each_request_writes_one_log_line_without_the_question_text(caplog):
+    use_fakes(["Email security [2]."])
+    caplog.set_level(logging.INFO, logger="knowledge_agent.requests")
+
+    await post_ask({"question": QUESTION, "k": 3})
+
+    [record] = caplog.records
+    line = json.loads(record.getMessage())
+    assert line["event"] == "ask"
+    assert line["question_chars"] == len(QUESTION)
+    assert line["k"] == 3
+    assert line["cited"] == [2]
+    assert line["completion_tokens"] == 12
+    assert QUESTION not in record.getMessage()
 
 
 async def test_search_receives_the_question_and_k():

@@ -14,6 +14,7 @@ from knowledge_agent.config import Settings
 from knowledge_agent.db import create_pool
 from knowledge_agent.generation.answer import build_answer, numbered_sources
 from knowledge_agent.generation.generator import stream_answer
+from knowledge_agent.request_metrics import RequestMetrics, configure_request_log, log_request
 from knowledge_agent.retrieval.search import DEFAULT_MODE, Search, build_search
 from knowledge_agent.retrieval.vector_search import SearchResult
 
@@ -36,6 +37,7 @@ def pooled_search(state: State) -> Search:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    configure_request_log()
     settings = Settings()
     app.state.settings = settings
     app.state.client = AsyncClient(host=settings.ollama_host)
@@ -63,11 +65,14 @@ async def ask(
     search: Annotated[Search, Depends(get_search)],
     answer_stream: Annotated[AnswerStream, Depends(get_answer_stream)],
 ) -> AsyncIterator[ServerSentEvent]:
+    metrics = RequestMetrics()
     results = await search(body.question, body.k)
+    metrics.mark_search()
     sources = [asdict(source) for source in numbered_sources(results)]
     yield ServerSentEvent(event="sources", data=sources)
     text = ""
     async for chunk in answer_stream(body.question, results):
+        metrics.read_chunk(chunk)
         piece = chunk.message.content
         if not piece:
             continue
@@ -75,4 +80,6 @@ async def ask(
         yield ServerSentEvent(event="token", data={"text": piece})
     answer = build_answer(text.strip(), results)
     cited = [source.number for source in answer.sources]
-    yield ServerSentEvent(event="done", data={"refused": answer.refused, "cited": cited})
+    outcome = {"refused": answer.refused, "cited": cited, **metrics.finish()}
+    log_request({"question_chars": len(body.question), "k": body.k, **outcome})
+    yield ServerSentEvent(event="done", data=outcome)
