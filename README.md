@@ -4,6 +4,8 @@ A question-answering service over a company handbook. It retrieves the relevant 
 answers with numbered citations, refuses when the sources do not contain the answer, and
 streams the reply over an HTTP API. Everything runs locally with open models.
 
+![The API streams an answer with cited sources, then refuses a question that is outside the handbook](docs/demo.gif)
+
 The knowledge base is a slice of the public [GitLab Handbook](https://handbook.gitlab.com/)
 (security and people sections): 363 documents split into 4,213 chunks.
 
@@ -142,10 +144,19 @@ uv run uvicorn knowledge_agent.api:app
 ```
 
 ```bash
+uv run python scripts/ask_api.py "How do I report a security incident?"
+```
+
+The same request with `curl`, showing the raw events:
+
+```bash
 curl -N -X POST http://127.0.0.1:8000/ask \
   -H 'Content-Type: application/json' \
   -d '{"question": "What should I do if I lose my laptop?"}'
 ```
+
+The recording at the top is generated from `docs/demo.tape` with
+[VHS](https://github.com/charmbracelet/vhs).
 
 ## Limits
 
